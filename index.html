@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>¡Feliz Cumpleaños Karen!</title>
-  <!-- Fuentes elegantes -->
+  <!-- Fuentes editoriales y manuscrita -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <!-- Confeti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -31,7 +31,7 @@
     }
 
     body {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lora', Georgia, serif;
       background: var(--bg-gradient);
       background-attachment: fixed;
       color: var(--text-main);
@@ -51,6 +51,7 @@
       outline: none;
       border-radius: 50px;
       padding: 0.75rem 1.25rem;
+      font-family: 'Lora', Georgia, serif;
       font-weight: 600;
       font-size: 0.9rem;
       display: flex;
@@ -82,19 +83,20 @@
       border: 1px solid var(--pastel-badge-border);
       border-radius: 25px;
       color: var(--pastel-accent);
-      font-size: 0.82rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
       margin-bottom: 1.2rem;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Fraunces', Georgia, serif;
       font-size: clamp(2.4rem, 6vw, 4.2rem);
       line-height: 1.15;
       color: #1e293b;
       margin-bottom: 1rem;
+      letter-spacing: -0.02em;
     }
 
     h1 span {
@@ -126,18 +128,24 @@
     }
 
     .letter-card p {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       line-height: 1.9;
       color: #334155;
       margin-bottom: 1.4rem;
     }
 
     .signature {
-      margin-top: 2.2rem;
+      margin-top: 2rem;
       text-align: right;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.9rem;
+      line-height: 1.25;
       color: var(--pastel-accent);
+    }
+
+    .signature strong {
+      font-weight: 700;
+      font-size: 2.15rem;
     }
 
     /* Galería */
@@ -149,10 +157,11 @@
 
     .section-title {
       text-align: center;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Fraunces', Georgia, serif;
       font-size: 2.2rem;
       margin-bottom: 2.5rem;
       color: #1e293b;
+      letter-spacing: -0.01em;
     }
 
     .gallery-grid {
@@ -163,7 +172,7 @@
 
     .polaroid {
       background: #ffffff;
-      padding: 0.85rem 0.85rem 1.5rem;
+      padding: 0.85rem 0.85rem 1.35rem;
       border-radius: 12px;
       box-shadow: 0 10px 24px rgba(160, 130, 140, 0.15);
       border: 1px solid rgba(235, 220, 225, 0.8);
@@ -196,9 +205,10 @@
     }
 
     .polaroid .caption {
-      margin-top: 0.85rem;
+      margin-top: 0.75rem;
       text-align: center;
-      font-size: 0.92rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
       color: #475569;
       font-weight: 600;
     }
@@ -219,7 +229,7 @@
 
   <main>
     <header class="hero">
-      <div class="badge">15 de Diciembre • Un día especial</div>
+      <div class="badge">15 de diciembre • Un día especial</div>
       <h1>¡Feliz Cumpleaños,<span>Karen!</span></h1>
       <p class="subtitle">
         Hoy celebro tu vida, tu amistad y todo lo increíble que has construido.
