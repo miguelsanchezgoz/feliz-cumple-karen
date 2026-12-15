@@ -17,6 +17,7 @@
       --text-main: #2d3748;
       --text-muted: #64748b;
       --pastel-accent: #b86b77;
+      --pastel-accent-dark: #9e5561;
       --pastel-badge-bg: #fceef1;
       --pastel-badge-border: #edd0d6;
       --card-bg: rgba(255, 255, 255, 0.90);
@@ -38,6 +39,171 @@
       min-height: 100vh;
       overflow-x: hidden;
       padding-bottom: 5rem;
+    }
+
+    /* Bloquear scroll mientras está abierto el modal */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Modal / Mensaje emergente de bienvenida */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 22, 26, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 2000;
+      opacity: 1;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-modal {
+      background: #ffffff;
+      border: 1.5px solid var(--pastel-badge-border);
+      border-radius: 28px;
+      padding: 2.25rem 1.75rem 2rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(80, 45, 55, 0.25);
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.88) translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Sticker animado de subir volumen */
+    .volume-sticker {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 1.25rem;
+      background: var(--pastel-badge-bg);
+      border: 2px dashed var(--pastel-badge-border);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      position: relative;
+      animation: stickerPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes stickerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .speaker-svg {
+      width: 46px;
+      height: 46px;
+      color: var(--pastel-accent);
+    }
+
+    /* Ondas del altavoz apareciendo progresivamente */
+    .wave-1 {
+      opacity: 0.2;
+      animation: waveStep 1.8s infinite;
+    }
+    .wave-2 {
+      opacity: 0.2;
+      animation: waveStep 1.8s infinite 0.35s;
+    }
+    .wave-3 {
+      opacity: 0.2;
+      animation: waveStep 1.8s infinite 0.7s;
+    }
+
+    @keyframes waveStep {
+      0%, 15% { opacity: 0.15; }
+      35%, 85% { opacity: 1; }
+      100% { opacity: 0.15; }
+    }
+
+    /* Barras de nivel subiendo de izquierda a derecha */
+    .vol-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 16px;
+    }
+
+    .vol-bar {
+      width: 5px;
+      border-radius: 3px;
+      background: var(--pastel-accent);
+      opacity: 0.25;
+      animation: barClimb 1.8s infinite;
+    }
+
+    .vol-bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .vol-bar:nth-child(2) { height: 9px; animation-delay: 0.25s; }
+    .vol-bar:nth-child(3) { height: 12px; animation-delay: 0.5s; }
+    .vol-bar:nth-child(4) { height: 15px; animation-delay: 0.75s; }
+
+    @keyframes barClimb {
+      0%, 15% { opacity: 0.25; transform: scaleY(0.85); }
+      35%, 85% { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0.25; transform: scaleY(0.85); }
+    }
+
+    .welcome-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      color: #1e293b;
+      margin-bottom: 0.75rem;
+    }
+
+    .welcome-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #475569;
+      margin-bottom: 1.6rem;
+    }
+
+    .welcome-btn {
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      background: var(--pastel-accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(184, 107, 119, 0.35);
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .welcome-btn:hover {
+      background: var(--pastel-accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .welcome-btn:active {
+      transform: scale(0.98);
     }
 
     /* Botón de música elegante en tono pastel */
@@ -215,7 +381,33 @@
     }
   </style>
 </head>
-<body>
+<body class="modal-open">
+
+  <!-- Mensaje emergente inicial -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-modal">
+      <div class="volume-sticker" aria-hidden="true">
+        <svg class="speaker-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.15"></polygon>
+          <path class="wave-1" d="M14.5 9.5a3.5 3.5 0 0 1 0 5"></path>
+          <path class="wave-2" d="M17.5 7a7 7 0 0 1 0 10"></path>
+          <path class="wave-3" d="M20.5 4.5a10.5 10.5 0 0 1 0 15"></path>
+        </svg>
+        <div class="vol-bars">
+          <span class="vol-bar"></span>
+          <span class="vol-bar"></span>
+          <span class="vol-bar"></span>
+          <span class="vol-bar"></span>
+        </div>
+      </div>
+
+      <h2 class="welcome-title">¡Hola, Karen! 🎉</h2>
+      <p class="welcome-text">
+        Muchísimas felicidades en tu día, un favor: <strong>sube el volumen de tu celular</strong> 🔊
+      </p>
+      <button class="welcome-btn" id="startBtn">OK, continuar</button>
+    </div>
+  </div>
 
   <!-- Audio -->
   <audio id="bgMusic" loop preload="auto">
@@ -303,6 +495,8 @@
     const toggleBtn = document.getElementById('musicToggle');
     const icon = document.getElementById('musicIcon');
     const text = document.getElementById('musicText');
+    const overlay = document.getElementById('welcomeOverlay');
+    const startBtn = document.getElementById('startBtn');
 
     function reproducirAudio() {
       if (audio && audio.paused) {
@@ -314,6 +508,23 @@
         });
       }
     }
+
+    function lanzarConfetiInicial() {
+      confetti({
+        particleCount: 100,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#fbcfe8', '#f5d0fe', '#fed7aa', '#fef08a', '#e9d5ff', '#fcd34d']
+      });
+    }
+
+    // Al tocar "OK, continuar" en el mensaje emergente
+    startBtn.addEventListener('click', () => {
+      overlay.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+      reproducirAudio();
+      setTimeout(lanzarConfetiInicial, 250);
+    });
 
     // Botón manual de música
     toggleBtn.addEventListener('click', (e) => {
@@ -327,33 +538,10 @@
       }
     });
 
-    // Reproduce al instante si el navegador lo permite
-    window.addEventListener('load', reproducirAudio);
-
-    // O con el primer toque en cualquier lugar de la pantalla
-    document.body.addEventListener('click', () => {
-      reproducirAudio();
-    }, { once: true });
-
-    document.body.addEventListener('touchstart', () => {
-      reproducirAudio();
-    }, { once: true });
-
-    // Confeti de bienvenida
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        confetti({
-          particleCount: 90,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#fbcfe8', '#f5d0fe', '#fed7aa', '#fef08a', '#e9d5ff', '#fcd34d']
-        });
-      }, 400);
-    });
-
-    // Confeti al hacer scroll
+    // Confeti al hacer scroll (solo después de cerrar el mensaje inicial)
     let lastConfettiTime = 0;
     window.addEventListener('scroll', () => {
+      if (!overlay.classList.contains('hidden')) return;
       const now = Date.now();
       if (now - lastConfettiTime > 350) {
         lastConfettiTime = now;
