@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños Karen!</title>
+  <!-- Fuentes elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Confeti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(145deg, #fdfbfb 0%, #f9f0f4 50%, #f3eaf7 100%);
+      --text-main: #2d3748;
+      --text-muted: #64748b;
+      --pastel-accent: #b86b77;
+      --pastel-badge-bg: #fceef1;
+      --pastel-badge-border: #edd0d6;
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --card-border: rgba(235, 215, 220, 0.75);
+      --card-shadow: 0 16px 36px rgba(185, 145, 155, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 5rem;
+    }
+
+    /* Botón de música elegante en tono pastel */
+    .music-btn {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #ffffff;
+      color: var(--pastel-accent);
+      border: 1.5px solid var(--pastel-badge-border);
+      outline: none;
+      border-radius: 50px;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(185, 145, 155, 0.25);
+      z-index: 1000;
+      transition: all 0.25s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+      background: var(--pastel-badge-bg);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4.5rem 1.5rem 2rem;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.45rem 1.3rem;
+      background: var(--pastel-badge-bg);
+      border: 1px solid var(--pastel-badge-border);
+      border-radius: 25px;
+      color: var(--pastel-accent);
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.15;
+      color: #1e293b;
+      margin-bottom: 1rem;
+    }
+
+    h1 span {
+      color: var(--pastel-accent);
+      display: block;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 1rem;
+    }
+
+    /* Carta */
+    .message-section {
+      max-width: 760px;
+      margin: 1.5rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .letter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .letter-card p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #334155;
+      margin-bottom: 1.4rem;
+    }
+
+    .signature {
+      margin-top: 2.2rem;
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--pastel-accent);
+    }
+
+    /* Galería */
+    .gallery-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 2.5rem;
+      color: #1e293b;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.85rem;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 0.85rem 0.85rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(160, 130, 140, 0.15);
+      border: 1px solid rgba(235, 220, 225, 0.8);
+      transform: rotate(var(--rot, 0deg));
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .polaroid:nth-child(1) { --rot: -2deg; }
+    .polaroid:nth-child(2) { --rot: 1.5deg; }
+    .polaroid:nth-child(3) { --rot: -1deg; }
+    .polaroid:nth-child(4) { --rot: 2.5deg; }
+    .polaroid:nth-child(5) { --rot: 1deg; }
+    .polaroid:nth-child(6) { --rot: -2deg; }
+    .polaroid:nth-child(7) { --rot: 2deg; }
+    .polaroid:nth-child(8) { --rot: -1.5deg; }
+
+    .polaroid:hover {
+      transform: scale(1.04) rotate(0deg);
+      box-shadow: 0 18px 32px rgba(150, 115, 125, 0.22);
+      z-index: 10;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .polaroid .caption {
+      margin-top: 0.85rem;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #475569;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Botón discreto en tono pastel -->
+  <button class="music-btn" id="musicToggle">
+    <span id="musicIcon">🎵</span>
+    <span id="musicText">Música</span>
+  </button>
+
+  <main>
+    <header class="hero">
+      <div class="badge">15 de Diciembre • Un día especial</div>
+      <h1>¡Feliz Cumpleaños,<span>Karen!</span></h1>
+      <p class="subtitle">
+        Hoy celebro tu vida, tu amistad y todo lo increíble que has construido.
+      </p>
+    </header>
+
+    <section class="message-section">
+      <article class="letter-card">
+        <p>
+          ¡Feliz cumpleaños, Karen!
+        </p>
+        <p>
+          Hoy celebro tu vida y también todo lo que has construido. Aunque la vida a veces nos lleve por caminos distintos o nos mantenga ocupados, siempre te tengo muy presente.
+        </p>
+        <p>
+          Me llena de orgullo y admiración ver esa super mujer en la que te has convertido: una contadora brillante y con esa visión imparable para seguir creciendo y buscando nuevos negocios. Eres un verdadero ejemplo de determinación.
+        </p>
+        <p>
+          Te deseo un año lleno de salud, paz y muchísimos éxitos más. ¡Disfruta mucho tu día!
+        </p>
+        <div class="signature">
+          Con mucho cariño y admiración,<br />
+          <strong>Miguel</strong>
+        </div>
+      </article>
+    </section>
+
+    <!-- Galería con las 8 fotos -->
+    <section class="gallery-container">
+      <h2 class="section-title">Grandes recuerdos y amistad</h2>
+      <div class="gallery-grid">
+        <div class="polaroid">
+          <img src="foto1.jpg" alt="Foto 1" />
+          <div class="caption">Amistad que perdura</div>
+        </div>
+        <div class="polaroid">
+          <img src="foto2.jpg" alt="Foto 2" />
+          <div class="caption">Grandes momentos</div>
+        </div>
+        <div class="polaroid">
+          <img src="foto3.jpg" alt="Foto 3" />
+          <div class="caption">Risas compartidas</div>
+        </div>
+        <div class="polaroid">
+          <img src="foto4.jpg" alt="Foto 4" />
+          <div class="caption">Recuerdos inolvidables</div>
+        </div>
+        <div class="polaroid">
+          <img src="foto5.jpg" alt="Foto 5" />
+          <div class="caption">Una mujer imparable</div>
+        </div>
+        <div class="polaroid">
+          <img src="foto6.jpg" alt="Foto 6" />
+          <div class="caption">Pura determinación</div>
+        </div>
+        <div class="polaroid">
+          <img src="foto7.jpg" alt="Foto 7" />
+          <div class="caption">Siempre presente</div>
+        </div>
+        <div class="polaroid">
+          <img src="foto8.jpg" alt="Foto 8" />
+          <div class="caption">¡Por muchos éxitos más!</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const audio = document.getElementById('bgMusic');
+    const toggleBtn = document.getElementById('musicToggle');
+    const icon = document.getElementById('musicIcon');
+    const text = document.getElementById('musicText');
+
+    function reproducirAudio() {
+      if (audio && audio.paused) {
+        audio.play().then(() => {
+          icon.textContent = '❚❚';
+          text.textContent = 'Pausar';
+        }).catch(err => {
+          console.log('Esperando interacción:', err);
+        });
+      }
+    }
+
+    // Botón manual de música
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (audio.paused) {
+        reproducirAudio();
+      } else {
+        audio.pause();
+        icon.textContent = '🎵';
+        text.textContent = 'Música';
+      }
+    });
+
+    // Reproduce al instante si el navegador lo permite
+    window.addEventListener('load', reproducirAudio);
+
+    // O con el primer toque en cualquier lugar de la pantalla
+    document.body.addEventListener('click', () => {
+      reproducirAudio();
+    }, { once: true });
+
+    document.body.addEventListener('touchstart', () => {
+      reproducirAudio();
+    }, { once: true });
+
+    // Confeti de bienvenida
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        confetti({
+          particleCount: 90,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#fbcfe8', '#f5d0fe', '#fed7aa', '#fef08a', '#e9d5ff', '#fcd34d']
+        });
+      }, 400);
+    });
+
+    // Confeti al hacer scroll
+    let lastConfettiTime = 0;
+    window.addEventListener('scroll', () => {
+      const now = Date.now();
+      if (now - lastConfettiTime > 350) {
+        lastConfettiTime = now;
+        confetti({
+          particleCount: 20,
+          spread: 60,
+          origin: {
+            x: Math.random() * 0.8 + 0.1,
+            y: Math.random() * 0.25 + 0.05
+          },
+          colors: ['#fbcfe8', '#f5d0fe', '#fed7aa', '#fef08a', '#bbf7d0', '#e9d5ff', '#fcd34d']
+        });
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
